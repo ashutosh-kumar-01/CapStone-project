@@ -31,7 +31,7 @@ const NAV = [
   { to: '/app/assistant', label: 'Why was this flagged?', icon: MessageSquareText },
   { to: '/app/reports', label: 'Reports', icon: FileBarChart },
   { to: '/app/rules', label: 'Rule library', icon: BookOpen },
-  { to: '/app/admin', label: 'Inspector desk', icon: Shield, roles: ['admin'] },
+  { to: '/app/admin', label: 'Admin panel', icon: Shield, roles: ['admin'] },
 ]
 
 export default function AppShell() {
@@ -88,7 +88,7 @@ export default function AppShell() {
             <Outlet />
           </main>
           <nav className="sticky bottom-0 z-20 flex gap-1 overflow-x-auto border-t border-line bg-paper px-2 py-2 lg:hidden">
-            {links.slice(0, 5).map((item) => (
+            {links.map((item) => (
               <NavLink
                 key={item.to}
                 to={item.to}

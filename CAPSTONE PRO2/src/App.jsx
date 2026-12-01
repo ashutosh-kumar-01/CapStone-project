@@ -20,6 +20,7 @@ import Assistant from './pages/Assistant'
 import Reports from './pages/Reports'
 import Rules from './pages/Rules'
 import Admin from './pages/Admin'
+import ClerkIntegration from './pages/ClerkIntegration'
 import NotFound from './pages/NotFound'
 
 function GuestOnly({ children }) {
@@ -51,6 +52,7 @@ export default function App() {
             }
           />
           <Route path="/p/:code" element={<PublicPassport />} />
+          <Route path="/clerk-integration" element={<ClerkIntegration />} />
           <Route
             path="/app"
             element={

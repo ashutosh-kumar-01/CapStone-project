@@ -6,6 +6,7 @@ import LabelPreview from '../components/LabelPreview'
 import { useAuth } from '../context/AuthContext'
 import { ANALYTICS, PRODUCTS, SCANS, productById } from '../data/mock'
 import { formatDate } from '../lib/utils'
+import VoiceAssistant from '../components/VoiceAssistant'
 
 export default function Dashboard() {
   const { user } = useAuth()
@@ -91,6 +92,10 @@ export default function Dashboard() {
             ))}
           </ul>
         </section>
+      </div>
+
+      <div className="mt-8 -mx-4 sm:-mx-8">
+        <VoiceAssistant authenticated />
       </div>
     </div>
   )

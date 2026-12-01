@@ -1,6 +1,7 @@
-import { Link } from 'react-router-dom'
-import { ArrowRight, ScanLine, Scale, HeartPulse, QrCode, ShieldCheck, Sparkles } from 'lucide-react'
+cdimport { Link } from 'react-router-dom'
+import { ArrowRight, Mic, ScanLine, Scale, HeartPulse, QrCode, ShieldCheck, Sparkles } from 'lucide-react'
 import Logo from '../components/Logo'
+import VoiceAssistant from '../components/VoiceAssistant'
 
 const steps = [
   { n: '01', t: 'Scan', d: 'Front, back, side and nutrition panels in one session.' },
@@ -27,6 +28,14 @@ export default function Landing() {
           <Link to="/register" className="rounded-full bg-gold px-4 py-2 text-sm font-semibold text-ink">
             Open the desk
           </Link>
+          <a
+            href="#voice-assistant"
+            aria-label="Go to voice assistant"
+            className="inline-flex items-center gap-2 rounded-full border border-cream/25 px-3 py-2 text-sm hover:border-gold"
+          >
+            <Mic size={16} aria-hidden="true" />
+            <span className="hidden sm:inline">Voice assistant</span>
+          </a>
         </div>
       </header>
 
@@ -96,6 +105,8 @@ export default function Landing() {
           </div>
         </div>
       </section>
+
+      <VoiceAssistant />
 
       <section className="relative z-10 border-t border-white/10 bg-ink">
         <div className="mx-auto grid max-w-6xl gap-6 px-6 py-16 sm:grid-cols-2 lg:grid-cols-3">
