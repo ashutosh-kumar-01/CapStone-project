@@ -1,13 +1,19 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { FileDown, QrCode, MessageSquareText } from 'lucide-react'
 import PageHeader from '../components/PageHeader'
 import StatusBadge from '../components/StatusBadge'
 import LabelPreview from '../components/LabelPreview'
 import { findingsFor, productById, ruleById, SCANS } from '../data/mock'
+import { apiRequest } from '../lib/api'
 
 export default function ScanResult() {
   const { scanId } = useParams()
+  if (/^[a-f\d]{24}$/i.test(scanId)) return <LiveScanResult scanId={scanId} />
+  return <DemoScanResult scanId={scanId} />
+}
+
+function DemoScanResult({ scanId }) {
   const scan = SCANS.find((s) => s.id === scanId) || SCANS[0]
   const product = productById(scan.productId)
   const findings = findingsFor(product.id)
@@ -165,6 +171,169 @@ export default function ScanResult() {
         className="mt-8 inline-flex items-center gap-2 rounded-full border border-line px-4 py-2 text-sm"
       >
         <FileDown size={14} /> Print / save PDF report
+      </button>
+    </div>
+  )
+}
+
+function LiveScanResult({ scanId }) {
+  const [scan, setScan] = useState(null)
+  const [error, setError] = useState('')
+
+  useEffect(() => {
+    let active = true
+    apiRequest(`/api/scans/${scanId}`)
+      .then((result) => {
+        if (active) setScan(result)
+      })
+      .catch((requestError) => {
+        if (active) setError(requestError.message)
+      })
+    return () => {
+      active = false
+    }
+  }, [scanId])
+
+  if (error) return <p role="alert" className="rounded-xl bg-fail/10 p-4 text-sm text-fail">{error}</p>
+  if (!scan) return <p className="text-sm text-ink-soft">Loading extracted scan…</p>
+
+  const product = scan.productId
+  const extraction = scan.extractedProduct || {}
+  const fields = [
+    ['Product name', 'productName'],
+    ['Brand', 'brand'],
+    ['Category', 'category'],
+    ['Net quantity', 'netQuantity'],
+    ['MRP', 'mrp'],
+    ['Batch / lot', 'batchOrLotNumber'],
+    ['Manufacture date', 'manufactureDate'],
+    ['Best before / use by', 'bestBeforeOrUseBy'],
+    ['Manufacturer / packer', 'manufacturerOrPacker'],
+    ['Manufacturer address', 'manufacturerAddress'],
+    ['FSSAI licence text', 'fssaiLicenseNumber'],
+    ['Customer care', 'customerCare'],
+    ['Country of origin', 'countryOfOrigin'],
+    ['Allergen declaration', 'allergenDeclaration'],
+    ['Vegetarian / non-vegetarian mark', 'vegetarianOrNonVegetarianMark'],
+    ['Ingredients', 'ingredients'],
+  ]
+
+  function displayValue(value) {
+    if (value === null || value === undefined || value === '') return 'Not readable in supplied images'
+    if (Array.isArray(value)) return value.length ? value.join(', ') : 'None extracted'
+    return String(value)
+  }
+
+  return (
+    <div>
+      <PageHeader
+        kicker={`Live scan · ${scan._id.slice(-8)}`}
+        title={product?.name || 'Pack label extraction'}
+        subtitle="Values below were extracted from the uploaded images and OCR text. Check the original package and correct uncertain fields before using them."
+        action={
+          <Link to="/app/scan" className="rounded-full bg-ink px-4 py-2 text-sm text-cream">
+            Scan another package
+          </Link>
+        }
+      />
+      <div role="note" className="mb-6 rounded-2xl border border-review bg-review/10 p-4 text-sm">
+        Extraction is not verification. No Legal Metrology or FSSAI compliance decision was made. Barcode catalog results,
+        when present, are third-party data and may be incomplete.
+      </div>
+      <div className="mb-6 flex flex-wrap gap-2">
+        <span className="rounded-full border border-line px-3 py-1 text-xs">
+          {scan.ocrAvailable === false
+            ? 'OCR unavailable · Gemini image extraction used'
+            : `OCR confidence ${(Number(scan.ocrConfidence || 0) * 100).toFixed(0)}%`}
+        </span>
+        <span className="rounded-full border border-line px-3 py-1 text-xs">Compliance: Not assessed</span>
+        {scan.decodedBarcode && (
+          <span className="rounded-full border border-line px-3 py-1 text-xs">
+            {scan.decodedBarcode.format}: {scan.decodedBarcode.value}
+          </span>
+        )}
+      </div>
+
+      <section className="rounded-3xl border border-line bg-cream p-5 sm:p-6">
+        <h2 className="font-display text-2xl">Extracted product fields</h2>
+        <dl className="mt-4 grid gap-3 sm:grid-cols-2">
+          {fields.map(([label, key]) => {
+            const field = extraction[key]
+            return (
+              <div key={key} className="rounded-xl bg-paper p-3">
+                <dt className="text-[10px] uppercase tracking-[0.16em] text-ink-soft">{label}</dt>
+                <dd className="mt-1 break-words text-sm font-medium">{displayValue(field?.value)}</dd>
+                {field?.exactText && <dd className="mt-1 text-xs text-ink-soft">Seen as: “{field.exactText}”</dd>}
+                {Number.isFinite(field?.confidence) && (
+                  <dd className="mt-1 text-[11px] text-ink-soft">Model confidence estimate: {(field.confidence * 100).toFixed(0)}%</dd>
+                )}
+              </div>
+            )
+          })}
+        </dl>
+      </section>
+
+      <section className="mt-6 rounded-3xl border border-line bg-cream p-5 sm:p-6">
+        <h2 className="font-display text-2xl">Nutrition as read</h2>
+        <p className="text-sm text-ink-soft">Declared basis: {extraction.nutrition?.declaredBasis || 'Not readable'}</p>
+        {extraction.nutrition?.values?.length ? (
+          <ul className="mt-3 grid gap-2 sm:grid-cols-2">
+            {extraction.nutrition.values.map((item, index) => (
+              <li key={`${item.nutrient}-${index}`} className="rounded-xl bg-paper p-3 text-sm">
+                <strong>{item.nutrient}:</strong> {item.amount || 'Unreadable'} {item.unit || ''}
+                {item.exactText && <span className="block text-xs text-ink-soft">“{item.exactText}”</span>}
+              </li>
+            ))}
+          </ul>
+        ) : <p className="mt-3 text-sm text-ink-soft">No nutrition values were extracted from these images.</p>}
+      </section>
+
+      {scan.barcodeLookup && (
+        <section className="mt-6 rounded-3xl border border-line bg-cream p-5 sm:p-6">
+          <h2 className="font-display text-2xl">Barcode catalog match</h2>
+          {scan.barcodeLookup.found ? (
+            <>
+              <p className="mt-2 font-semibold">{scan.barcodeLookup.name || 'Catalog product'}</p>
+              <p className="mt-1 text-sm text-ink-soft">
+                {scan.barcodeLookup.brands || 'Brand not listed'} · {scan.barcodeLookup.quantity || 'Quantity not listed'}
+              </p>
+              {scan.barcodeLookup.categories && <p className="mt-2 text-sm"><strong>Categories:</strong> {scan.barcodeLookup.categories}</p>}
+              {scan.barcodeLookup.ingredients && <p className="mt-2 text-sm"><strong>Ingredients:</strong> {scan.barcodeLookup.ingredients}</p>}
+              {scan.barcodeLookup.allergens && <p className="mt-2 text-sm"><strong>Allergens:</strong> {scan.barcodeLookup.allergens}</p>}
+              <p className="mt-2 text-xs text-ink-soft">{scan.barcodeLookup.notice}</p>
+            </>
+          ) : <p className="mt-2 text-sm text-ink-soft">{scan.barcodeLookup.reason || 'No catalog match.'}</p>}
+          <p className="mt-2 text-xs text-ink-soft">Source: {scan.barcodeLookup.source || 'Barcode decoder'}</p>
+        </section>
+      )}
+
+      {!!scan.processingWarnings?.length && (
+        <section className="mt-6 rounded-3xl border border-line bg-cream p-5">
+          <h2 className="font-semibold">Scan notes</h2>
+          <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-ink-soft">
+            {scan.processingWarnings.map((warning) => <li key={warning}>{warning}</li>)}
+          </ul>
+        </section>
+      )}
+
+      <section className="mt-6 rounded-3xl border border-line bg-cream p-5 sm:p-6">
+        <h2 className="font-display text-2xl">OCR text by image</h2>
+        <div className="mt-3 space-y-3">
+          {scan.images.map((image, index) => (
+            <article key={`${image.originalName}-${index}`} className="rounded-xl bg-paper p-3">
+              <p className="text-xs font-semibold">{image.view} · {image.originalName}</p>
+              <pre className="mt-2 whitespace-pre-wrap break-words text-xs text-ink-soft">{image.ocr?.text || 'No text detected.'}</pre>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <button
+        type="button"
+        onClick={() => window.print()}
+        className="mt-6 rounded-full border border-line px-4 py-2 text-sm"
+      >
+        <FileDown size={14} className="mr-2 inline" />Print / save extraction
       </button>
     </div>
   )
