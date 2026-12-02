@@ -1,4 +1,4 @@
-cdimport { Link } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import { ArrowRight, Mic, ScanLine, Scale, HeartPulse, QrCode, ShieldCheck, Sparkles } from 'lucide-react'
 import Logo from '../components/Logo'
 import VoiceAssistant from '../components/VoiceAssistant'
