@@ -1,49 +1,55 @@
 import { Link } from 'react-router-dom'
 import PageHeader from '../components/PageHeader'
-import StatusBadge from '../components/StatusBadge'
-import { SCANS, productById } from '../data/mock'
 import { formatDate } from '../lib/utils'
+import { toDemoScan } from '../lib/demoData'
+import useDemoCatalog from '../hooks/useDemoCatalog'
 
 export default function History() {
+  const { catalog, loading, error } = useDemoCatalog()
+  const scans = catalog.scans.map(toDemoScan)
+
   return (
     <div>
       <PageHeader
-        kicker="Scan ledger"
-        title="History"
-        subtitle="Each row is a persistent observation against a product identity — not a one-off inspection dump."
+        kicker="MongoDB demo ledger"
+        title="Sample history"
+        subtitle="These records are served by the backend from MongoDB. They are synthetic examples, not completed inspections."
       />
-      <div className="overflow-hidden rounded-3xl border border-line bg-cream">
-        <table className="w-full text-sm">
+      <div role="note" className="mb-5 rounded-2xl border border-review bg-review/10 p-4 text-sm">
+        Sample data only: no label images, OCR, or compliance evaluation are attached to these rows.
+      </div>
+      {error && <p role="alert" className="mb-4 rounded-xl bg-fail/10 p-4 text-sm text-fail">{error}</p>}
+      <div className="overflow-x-auto rounded-3xl border border-line bg-cream">
+        <table className="w-full min-w-[720px] text-sm">
           <thead className="bg-paper text-left text-[11px] uppercase tracking-[0.16em] text-ink-soft">
             <tr>
-              <th className="px-4 py-3">Scan</th>
+              <th className="px-4 py-3">Sample record</th>
               <th className="px-4 py-3">Product</th>
-              <th className="px-4 py-3">When</th>
-              <th className="px-4 py-3">Actor</th>
-              <th className="px-4 py-3">Views</th>
-              <th className="px-4 py-3">Status</th>
+              <th className="px-4 py-3">Created</th>
+              <th className="px-4 py-3">Record type</th>
+              <th className="px-4 py-3">Images</th>
+              <th className="px-4 py-3">Assessment</th>
             </tr>
           </thead>
           <tbody>
-            {SCANS.map((s) => {
-              const p = productById(s.productId)
-              return (
-                <tr key={s.id} className="border-t border-line">
-                  <td className="px-4 py-3">
-                    <Link className="font-semibold text-forest" to={`/app/scans/${s.id}`}>
-                      {s.id}
-                    </Link>
-                  </td>
-                  <td className="px-4 py-3">{p.name}</td>
-                  <td className="px-4 py-3 text-ink-soft">{formatDate(s.createdAt)}</td>
-                  <td className="px-4 py-3">{s.actor}</td>
-                  <td className="px-4 py-3">{s.images.length}</td>
-                  <td className="px-4 py-3">
-                    <StatusBadge status={p.status} />
-                  </td>
-                </tr>
-              )
-            })}
+            {scans.map((scan) => (
+              <tr key={scan.id} className="border-t border-line">
+                <td className="px-4 py-3 font-mono text-xs">{scan.id.slice(-8)}</td>
+                <td className="px-4 py-3">
+                  <Link className="font-semibold text-forest" to={`/p/${scan.product?.passportId}`}>
+                    {scan.product?.name || 'Sample product'}
+                  </Link>
+                </td>
+                <td className="px-4 py-3 text-ink-soft">{formatDate(scan.createdAt)}</td>
+                <td className="px-4 py-3">Synthetic demo</td>
+                <td className="px-4 py-3">{scan.images.length}</td>
+                <td className="px-4 py-3 text-ink-soft">Not performed</td>
+              </tr>
+            ))}
+            {!loading && scans.length === 0 && !error && (
+              <tr><td className="px-4 py-8 text-center text-ink-soft" colSpan="6">Run `npm run seed:demo` in `backend` to create classroom examples.</td></tr>
+            )}
+            {loading && <tr><td className="px-4 py-8 text-center text-ink-soft" colSpan="6">Loading sample history…</td></tr>}
           </tbody>
         </table>
       </div>
