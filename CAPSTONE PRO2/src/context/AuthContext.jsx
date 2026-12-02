@@ -1,5 +1,5 @@
 import { createContext, useContext, useMemo, useState } from 'react'
-import { DEMO_USERS } from '../data/mock'
+import { apiRequest, clearAccessToken, getAccessToken } from '../lib/api'
 
 const AuthContext = createContext(null)
 const KEY = 'packpramaan.user'
@@ -7,7 +7,8 @@ const KEY = 'packpramaan.user'
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(() => {
     try {
-      return JSON.parse(localStorage.getItem(KEY) || 'null')
+      const token = getAccessToken()
+      return token ? JSON.parse(localStorage.getItem(KEY) || 'null') : null
     } catch {
       return null
     }
@@ -16,28 +17,38 @@ export function AuthProvider({ children }) {
   const value = useMemo(
     () => ({
       user,
-      login(email, password) {
-        const found = DEMO_USERS.find(
-          (u) => u.email.toLowerCase() === email.toLowerCase() && u.password === password,
-        )
-        if (!found) return { ok: false, error: 'Unknown email or password. Use a demo account.' }
-        const session = { id: found.id, name: found.name, email: found.email, role: found.role }
-        localStorage.setItem(KEY, JSON.stringify(session))
-        setUser(session)
-        return { ok: true }
-      },
-      register({ name, email, role }) {
-        const session = {
-          id: `u-${Date.now()}`,
-          name,
-          email,
-          role: role || 'consumer',
+      async login(email, password) {
+        try {
+          const result = await apiRequest('/api/auth/login', {
+            method: 'POST',
+            body: JSON.stringify({ email, password }),
+          })
+          const session = result.user
+          localStorage.setItem('packpramaan.token', result.token)
+          localStorage.setItem(KEY, JSON.stringify(session))
+          setUser(session)
+          return { ok: true }
+        } catch (error) {
+          return { ok: false, error: error.message }
         }
-        localStorage.setItem(KEY, JSON.stringify(session))
-        setUser(session)
-        return { ok: true }
+      },
+      async register({ name, email, password, role }) {
+        try {
+          const result = await apiRequest('/api/auth/register', {
+            method: 'POST',
+            body: JSON.stringify({ name, email, password, role }),
+          })
+          const session = result.user
+          localStorage.setItem('packpramaan.token', result.token)
+          localStorage.setItem(KEY, JSON.stringify(session))
+          setUser(session)
+          return { ok: true }
+        } catch (error) {
+          return { ok: false, error: error.message }
+        }
       },
       logout() {
+        clearAccessToken()
         localStorage.removeItem(KEY)
         setUser(null)
       },
