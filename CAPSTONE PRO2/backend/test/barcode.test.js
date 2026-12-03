@@ -39,3 +39,32 @@ test('catalog lookup rejects unsupported barcode input without making a request'
   assert.equal(result.found, false)
   assert.equal(result.reason, 'Unsupported barcode format')
 })
+
+test('Open Food Facts product details are normalized and cached', async () => {
+  const originalFetch = globalThis.fetch
+  let requests = 0
+  globalThis.fetch = async (url, options) => {
+    requests += 1
+    assert.match(String(url), /api\/v2\/product\/8901234500000\.json/)
+    assert.match(options.headers['User-Agent'], /PackPramaanAI/)
+    return Response.json({
+      status: 1,
+      product: {
+        code: '8901234500000',
+        product_name: 'Catalog test fixture',
+        brands: 'Fixture brand',
+        image_front_url: 'https://images.example.org/front.jpg',
+      },
+    })
+  }
+  try {
+    const first = await findOpenFoodFactsProduct('8901234500000')
+    const second = await findOpenFoodFactsProduct('8901234500000')
+    assert.equal(first.name, 'Catalog test fixture')
+    assert.equal(first.images.front, 'https://images.example.org/front.jpg')
+    assert.equal(second.found, true)
+    assert.equal(requests, 1)
+  } finally {
+    globalThis.fetch = originalFetch
+  }
+})

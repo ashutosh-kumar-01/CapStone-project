@@ -1,0 +1,95 @@
+@baseUrl = http://localhost:4000
+@token = replace-with-admin-or-user-token
+@barcode = replace-with-a-real-product-barcode
+@productId = replace-with-an-existing-product-id
+@submissionId = replace-with-an-existing-submission-id
+
+### Health
+GET {{baseUrl}}/api/health
+
+### Search catalog
+GET {{baseUrl}}/api/products?q=biscuit&page=1&limit=20
+Authorization: Bearer {{token}}
+
+### Barcode lookup (database first, then Open Food Facts)
+GET {{baseUrl}}/api/products/barcode/{{barcode}}
+Authorization: Bearer {{token}}
+
+### Barcode lookup via POST
+POST {{baseUrl}}/api/products/barcode
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{"barcode":"{{barcode}}"}
+
+### Read product details
+GET {{baseUrl}}/api/products/{{productId}}
+Authorization: Bearer {{token}}
+
+### Import a real, sourced product (replace body with verified source data)
+POST {{baseUrl}}/api/products/import
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{{productJson}}
+
+### Bulk-import CSV (replace with actual CSV contents and source URLs)
+POST {{baseUrl}}/api/products/bulk-import
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{"csv":"{{csvContents}}","source":"{{sourceName}}"}
+
+### Gemini ingredient explanation
+POST {{baseUrl}}/api/ai/analyze-ingredients
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{"productId":"{{productId}}"}
+
+### Gemini nutrition explanation
+POST {{baseUrl}}/api/ai/nutrition-analysis
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{"productId":"{{productId}}"}
+
+### Compliance check (returns NEEDS_REVIEW until official rules are configured)
+POST {{baseUrl}}/api/compliance/check/{{productId}}
+Authorization: Bearer {{token}}
+
+### Submit product evidence
+POST {{baseUrl}}/api/verification/submit
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{"productId":"{{productId}}","evidence":{"note":"Attach the actual supporting evidence here"}}
+
+### Admin dataset dashboard
+GET {{baseUrl}}/api/admin/dataset-stats
+Authorization: Bearer {{token}}
+
+### Admin Open Food Facts supplement sync (maximum 20 products per request)
+POST {{baseUrl}}/api/admin/sync-openfoodfacts
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{"limit":5}
+
+### Admin product correction (use a JSON patch containing actual corrections)
+PATCH {{baseUrl}}/api/products/{{productId}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{{productPatchJson}}
+
+### Admin verification review
+PATCH {{baseUrl}}/api/verification/{{submissionId}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{"status":"approved","reviewNote":"Reviewed against the supplied evidence; this is not government certification."}
+
+### Admin product deletion (destructive; run only when intended)
+DELETE {{baseUrl}}/api/products/{{productId}}
+Authorization: Bearer {{token}}

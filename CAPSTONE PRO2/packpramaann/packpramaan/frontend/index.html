@@ -1,0 +1,18 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PackPramaan AI</title>
+<style>body{font-family:Arial,sans-serif;max-width:860px;margin:2rem auto;padding:0 1rem}
+.PASS{color:#0a7a2f}.FAIL{color:#b42318}.REVIEW{color:#b54708}
+table{border-collapse:collapse;width:100%}td,th{border:1px solid #ccc;padding:6px;text-align:left;font-size:14px}
+button{padding:8px 16px}</style></head><body>
+<h1>PackPramaan AI – Label Scanner</h1>
+<p>Upload front / back / nutrition images of one package.</p>
+<input type="file" id="f" accept="image/*" multiple capture="environment">
+<input id="pid" placeholder="Product ID (optional)"> <button onclick="scan()">Scan</button>
+<p id="msg"></p><div id="out"></div>
+<script>
+async function scan(){const fs=document.getElementById('f').files;if(!fs.length)return;
+const fd=new FormData();for(const f of fs)fd.append('files',f);fd.append('product_id',document.getElementById('pid').value);
+msg.textContent='Processing…';const r=await fetch('/api/scan',{method:'POST',body:fd});const d=await r.json();msg.textContent='Scan '+d.scan_id+' · ruleset '+d.ruleset;
+out.innerHTML='<table><tr><th>Rule</th><th>Status</th><th>Reason</th><th>Evidence</th></tr>'+d.findings.map(x=>
+`<tr><td>${x.rule_id} ${x.title}</td><td class="${x.status}">${x.status}</td><td>${x.reason}</td><td>${x.evidence?String(x.evidence.value).slice(0,60)+' ('+x.evidence.confidence+')':'—'}</td></tr>`).join('')+'</table><p><small>'+d.disclaimer+'</small></p>';}
+</script></body></html>

@@ -50,6 +50,22 @@ const imageSchema = new mongoose.Schema({
   },
 }, timestamps)
 
+const productNutritionSchema = new mongoose.Schema({
+  energy: { type: Number, min: 0 },
+  protein: { type: Number, min: 0 },
+  carbohydrates: { type: Number, min: 0 },
+  totalSugar: { type: Number, min: 0 },
+  addedSugar: { type: Number, min: 0 },
+  totalFat: { type: Number, min: 0 },
+  saturatedFat: { type: Number, min: 0 },
+  transFat: { type: Number, min: 0 },
+  sodium: { type: Number, min: 0 },
+  fibre: { type: Number, min: 0 },
+  basis: String,
+  declaredBasis: String,
+  values: [mongoose.Schema.Types.Mixed],
+}, { _id: false, strict: false })
+
 const scanSchema = new mongoose.Schema({
   userId: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true, index: true },
   productId: { type: mongoose.Schema.Types.ObjectId, ref: 'Product' },
@@ -73,21 +89,90 @@ scanSchema.index({ userId: 1, createdAt: -1 })
 
 const productSchema = new mongoose.Schema({
   name: { type: String, required: true, trim: true },
+  productName: { type: String, trim: true },
   brand: String,
   category: String,
+  subCategory: String,
+  description: String,
+  packSize: String,
+  unit: String,
+  mrp: Number,
   barcode: { type: String, index: true },
+  sku: { type: String, trim: true, index: true },
   manufacturer: String,
+  countryOfOrigin: String,
+  manufacturingDate: String,
+  expiryDate: String,
   fields: { type: mongoose.Schema.Types.Mixed, default: {} },
   demoSet: { type: String, index: true },
   demoIndex: Number,
   passportCode: { type: String, unique: true, sparse: true },
   barcodeInfo: mongoose.Schema.Types.Mixed,
   extractionSource: String,
-  nutrition: mongoose.Schema.Types.Mixed,
+  nutrition: { type: productNutritionSchema, default: null },
   ingredients: [String],
+  additives: [String],
   allergens: [String],
+  nutritionBasis: String,
+  fssaiLicenseNumber: String,
+  fssaiVerificationStatus: {
+    type: String,
+    enum: ['not_checked', 'verified', 'unverified', 'failed'],
+    default: 'not_checked',
+  },
+  packagingImages: {
+    front: String,
+    back: String,
+    ingredients: String,
+    nutrition: String,
+    barcode: String,
+  },
+  source: String,
+  sourceUrl: String,
+  sourceLicense: String,
+  fieldEvidence: [{
+    field: { type: String, required: true },
+    value: mongoose.Schema.Types.Mixed,
+    source: String,
+    sourceUrl: String,
+    actorId: { type: mongoose.Schema.Types.ObjectId, ref: 'User' },
+    capturedAt: Date,
+    evidence: String,
+  }],
+  verificationStatus: {
+    type: String,
+    enum: ['pending', 'verified', 'unverified', 'rejected'],
+    default: 'unverified',
+    index: true,
+  },
+  missingFields: [String],
+  lastVerifiedAt: Date,
   ownerId: { type: mongoose.Schema.Types.ObjectId, ref: 'User', index: true },
 }, timestamps)
+productSchema.index({ barcode: 1, sku: 1 })
+
+const verificationSubmissionSchema = new mongoose.Schema({
+  productId: { type: mongoose.Schema.Types.ObjectId, ref: 'Product', index: true },
+  scanId: { type: mongoose.Schema.Types.ObjectId, ref: 'Scan' },
+  submittedBy: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true },
+  status: { type: String, enum: ['pending', 'approved', 'rejected'], default: 'pending', index: true },
+  evidence: mongoose.Schema.Types.Mixed,
+  reviewNote: String,
+  reviewedBy: { type: mongoose.Schema.Types.ObjectId, ref: 'User' },
+  reviewedAt: Date,
+}, timestamps)
+verificationSubmissionSchema.index({ status: 1, createdAt: -1 })
+
+const datasetImportSchema = new mongoose.Schema({
+  source: { type: String, required: true },
+  sourceUrl: String,
+  importedBy: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true },
+  received: { type: Number, default: 0 },
+  inserted: { type: Number, default: 0 },
+  skipped: { type: Number, default: 0 },
+  rowErrors: [{ row: Number, reason: String }],
+}, timestamps)
+datasetImportSchema.index({ createdAt: -1 })
 
 const ruleSchema = new mongoose.Schema({
   ruleId: { type: String, required: true },
@@ -154,6 +239,8 @@ auditSchema.index({ createdAt: -1 })
 
 export const User = mongoose.model('User', userSchema)
 export const Product = mongoose.model('Product', productSchema)
+export const VerificationSubmission = mongoose.model('VerificationSubmission', verificationSubmissionSchema)
+export const DatasetImport = mongoose.model('DatasetImport', datasetImportSchema)
 export const Scan = mongoose.model('Scan', scanSchema)
 export const ComplianceRule = mongoose.model('ComplianceRule', ruleSchema)
 export const ProductPassport = mongoose.model('ProductPassport', passportSchema)

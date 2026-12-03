@@ -1,5 +1,10 @@
 import sharp from 'sharp'
 import zxing from '@zxing/library'
+import { config } from './config.js'
+
+const cache = new Map()
+const CACHE_TTL_MS = 5 * 60 * 1000
+let nextRequestAt = 0
 
 const {
   BarcodeFormat,
@@ -55,16 +60,23 @@ export async function findOpenFoodFactsProduct(barcode) {
     return { found: false, barcode, source: 'Open Food Facts', reason: 'Unsupported barcode format' }
   }
 
+  const cached = cache.get(barcode)
+  if (cached && cached.expiresAt > Date.now()) return structuredClone(cached.result)
+
   const url = new URL(`https://world.openfoodfacts.org/api/v2/product/${encodeURIComponent(barcode)}.json`)
   url.searchParams.set(
     'fields',
-    'code,product_name,brands,categories,quantity,ingredients_text,allergens,nutriments,manufacturing_places,origins,image_url',
+    'code,product_name,brands,categories,quantity,ingredients_text,allergens,nutriments,manufacturing_places,origins,image_url,image_front_url,image_back_url,image_ingredients_url,image_nutrition_url',
   )
 
   let response
   try {
+    const now = Date.now()
+    const requestAt = Math.max(now, nextRequestAt)
+    nextRequestAt = requestAt + 1000
+    if (requestAt > now) await new Promise((resolve) => setTimeout(resolve, requestAt - now))
     response = await fetch(url, {
-      headers: { 'User-Agent': 'PackPramaanAI/0.1 (product label lookup)' },
+      headers: { 'User-Agent': config.openFoodFactsUserAgent },
       signal: AbortSignal.timeout(8000),
     })
   } catch {
@@ -85,16 +97,30 @@ export async function findOpenFoodFactsProduct(barcode) {
     }
   }
 
-  const result = await response.json()
-  if (result.status !== 1 || !result.product) {
+  let result
+  try {
+    result = await response.json()
+  } catch {
+    return {
+      found: false,
+      barcode,
+      source: 'Open Food Facts',
+      reason: 'Product lookup returned an invalid response.',
+    }
+  }
+  if (!result || typeof result !== 'object' || result.status !== 1
+    || !result.product || typeof result.product !== 'object') {
     return { found: false, barcode, source: 'Open Food Facts', reason: 'Barcode not found in the catalog.' }
   }
 
   const product = result.product
-  return {
+  const sourceUrl = `https://world.openfoodfacts.org/product/${encodeURIComponent(product.code || barcode)}`
+  const normalized = {
     found: true,
     source: 'Open Food Facts',
     retrievedAt: new Date().toISOString(),
+    sourceUrl,
+    sourceLicense: 'License details are not present in the product response; review Open Food Facts database and image terms before reuse.',
     barcode: product.code || barcode,
     name: product.product_name || null,
     brands: product.brands || null,
@@ -106,6 +132,16 @@ export async function findOpenFoodFactsProduct(barcode) {
     manufacturingPlaces: product.manufacturing_places || null,
     origins: product.origins || null,
     imageUrl: product.image_url || null,
+    images: {
+      front: product.image_front_url || null,
+      back: product.image_back_url || null,
+      ingredients: product.image_ingredients_url || null,
+      nutrition: product.image_nutrition_url || null,
+      barcode: null,
+    },
     notice: 'Third-party community catalog data; not independently verified and not a compliance determination.',
   }
+  if (cache.size >= 1000) cache.delete(cache.keys().next().value)
+  cache.set(barcode, { result: normalized, expiresAt: Date.now() + CACHE_TTL_MS })
+  return structuredClone(normalized)
 }

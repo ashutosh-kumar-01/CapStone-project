@@ -1,0 +1,802 @@
+[
+ {
+  "product_id": "PP-001",
+  "brand": "Parle",
+  "product_name": "Parle-G",
+  "variant": "Original Gluco",
+  "category": "Biscuits & Cookies",
+  "collected_by": "Apoorva Katyayan"
+ },
+ {
+  "product_id": "PP-002",
+  "brand": "Britannia",
+  "product_name": "Good Day",
+  "variant": "Butter",
+  "category": "Biscuits & Cookies",
+  "collected_by": "Raj"
+ },
+ {
+  "product_id": "PP-003",
+  "brand": "Britannia",
+  "product_name": "Marie Gold",
+  "variant": "Original",
+  "category": "Biscuits & Cookies",
+  "collected_by": "Ashutosh Kumar"
+ },
+ {
+  "product_id": "PP-004",
+  "brand": "Sunfeast",
+  "product_name": "Dark Fantasy",
+  "variant": "Choco Fills",
+  "category": "Biscuits & Cookies",
+  "collected_by": "Khushi Kumari"
+ },
+ {
+  "product_id": "PP-005",
+  "brand": "Britannia",
+  "product_name": "50-50",
+  "variant": "Maska Chaska",
+  "category": "Biscuits & Cookies",
+  "collected_by": "Sahil Dubey"
+ },
+ {
+  "product_id": "PP-006",
+  "brand": "Parle",
+  "product_name": "Hide & Seek",
+  "variant": "Chocolate Chips",
+  "category": "Biscuits & Cookies",
+  "collected_by": "Vivekanand Kumar"
+ },
+ {
+  "product_id": "PP-007",
+  "brand": "Cadbury",
+  "product_name": "Oreo",
+  "variant": "Vanilla Creme",
+  "category": "Biscuits & Cookies",
+  "collected_by": "Apoorva Katyayan"
+ },
+ {
+  "product_id": "PP-008",
+  "brand": "Britannia",
+  "product_name": "Bourbon",
+  "variant": "Chocolate Cream",
+  "category": "Biscuits & Cookies",
+  "collected_by": "Raj"
+ },
+ {
+  "product_id": "PP-009",
+  "brand": "Unibic",
+  "product_name": "Cookies",
+  "variant": "Choco Chip",
+  "category": "Biscuits & Cookies",
+  "collected_by": "Ashutosh Kumar"
+ },
+ {
+  "product_id": "PP-010",
+  "brand": "McVitie's",
+  "product_name": "Digestive",
+  "variant": "Original",
+  "category": "Biscuits & Cookies",
+  "collected_by": "Khushi Kumari"
+ },
+ {
+  "product_id": "PP-011",
+  "brand": "Haldiram's",
+  "product_name": "Aloo Bhujia",
+  "variant": "Original",
+  "category": "Namkeen & Snacks",
+  "collected_by": "Sahil Dubey"
+ },
+ {
+  "product_id": "PP-012",
+  "brand": "Lay's",
+  "product_name": "Potato Chips",
+  "variant": "India's Magic Masala",
+  "category": "Namkeen & Snacks",
+  "collected_by": "Vivekanand Kumar"
+ },
+ {
+  "product_id": "PP-013",
+  "brand": "Kurkure",
+  "product_name": "Masala Munch",
+  "variant": "Original",
+  "category": "Namkeen & Snacks",
+  "collected_by": "Apoorva Katyayan"
+ },
+ {
+  "product_id": "PP-014",
+  "brand": "Bingo",
+  "product_name": "Mad Angles",
+  "variant": "Achaari Masti",
+  "category": "Namkeen & Snacks",
+  "collected_by": "Raj"
+ },
+ {
+  "product_id": "PP-015",
+  "brand": "Haldiram's",
+  "product_name": "Moong Dal",
+  "variant": "Original",
+  "category": "Namkeen & Snacks",
+  "collected_by": "Ashutosh Kumar"
+ },
+ {
+  "product_id": "PP-016",
+  "brand": "Act II",
+  "product_name": "Instant Popcorn",
+  "variant": "Butter",
+  "category": "Namkeen & Snacks",
+  "collected_by": "Khushi Kumari"
+ },
+ {
+  "product_id": "PP-017",
+  "brand": "Uncle Chipps",
+  "product_name": "Potato Chips",
+  "variant": "Plain Salted",
+  "category": "Namkeen & Snacks",
+  "collected_by": "Sahil Dubey"
+ },
+ {
+  "product_id": "PP-018",
+  "brand": "Balaji",
+  "product_name": "Wafers",
+  "variant": "Masala Masti",
+  "category": "Namkeen & Snacks",
+  "collected_by": "Vivekanand Kumar"
+ },
+ {
+  "product_id": "PP-019",
+  "brand": "Haldiram's",
+  "product_name": "Bhujia Sev",
+  "variant": "Original",
+  "category": "Namkeen & Snacks",
+  "collected_by": "Apoorva Katyayan"
+ },
+ {
+  "product_id": "PP-020",
+  "brand": "Too Yumm",
+  "product_name": "Multigrain Chips",
+  "variant": "Original",
+  "category": "Namkeen & Snacks",
+  "collected_by": "Raj"
+ },
+ {
+  "product_id": "PP-021",
+  "brand": "Maggi",
+  "product_name": "2-Minute Noodles",
+  "variant": "Masala",
+  "category": "Instant Noodles & Pasta",
+  "collected_by": "Ashutosh Kumar"
+ },
+ {
+  "product_id": "PP-022",
+  "brand": "Sunfeast",
+  "product_name": "YiPPee Noodles",
+  "variant": "Magic Masala",
+  "category": "Instant Noodles & Pasta",
+  "collected_by": "Khushi Kumari"
+ },
+ {
+  "product_id": "PP-023",
+  "brand": "Top Ramen",
+  "product_name": "Curry Noodles",
+  "variant": "Curry",
+  "category": "Instant Noodles & Pasta",
+  "collected_by": "Sahil Dubey"
+ },
+ {
+  "product_id": "PP-024",
+  "brand": "Maggi",
+  "product_name": "Oats Noodles",
+  "variant": "Masala",
+  "category": "Instant Noodles & Pasta",
+  "collected_by": "Vivekanand Kumar"
+ },
+ {
+  "product_id": "PP-025",
+  "brand": "Wai Wai",
+  "product_name": "Instant Noodles",
+  "variant": "Veg Masala",
+  "category": "Instant Noodles & Pasta",
+  "collected_by": "Apoorva Katyayan"
+ },
+ {
+  "product_id": "PP-026",
+  "brand": "Ching's Secret",
+  "product_name": "Hakka Noodles",
+  "variant": "Original",
+  "category": "Instant Noodles & Pasta",
+  "collected_by": "Raj"
+ },
+ {
+  "product_id": "PP-027",
+  "brand": "Maggi",
+  "product_name": "Pazzta",
+  "variant": "Cheese Macaroni",
+  "category": "Instant Noodles & Pasta",
+  "collected_by": "Ashutosh Kumar"
+ },
+ {
+  "product_id": "PP-028",
+  "brand": "Bambino",
+  "product_name": "Macaroni",
+  "variant": "Original",
+  "category": "Instant Noodles & Pasta",
+  "collected_by": "Khushi Kumari"
+ },
+ {
+  "product_id": "PP-029",
+  "brand": "Real",
+  "product_name": "Fruit Power",
+  "variant": "Mixed Fruit",
+  "category": "Beverages (juice/soft drink)",
+  "collected_by": "Sahil Dubey"
+ },
+ {
+  "product_id": "PP-030",
+  "brand": "Tropicana",
+  "product_name": "Fruit Juice",
+  "variant": "Orange Delight",
+  "category": "Beverages (juice/soft drink)",
+  "collected_by": "Vivekanand Kumar"
+ },
+ {
+  "product_id": "PP-031",
+  "brand": "Paper Boat",
+  "product_name": "Aamras",
+  "variant": "Mango",
+  "category": "Beverages (juice/soft drink)",
+  "collected_by": "Apoorva Katyayan"
+ },
+ {
+  "product_id": "PP-032",
+  "brand": "Maaza",
+  "product_name": "Mango Drink",
+  "variant": "Mango",
+  "category": "Beverages (juice/soft drink)",
+  "collected_by": "Raj"
+ },
+ {
+  "product_id": "PP-033",
+  "brand": "Frooti",
+  "product_name": "Mango Drink",
+  "variant": "Mango",
+  "category": "Beverages (juice/soft drink)",
+  "collected_by": "Ashutosh Kumar"
+ },
+ {
+  "product_id": "PP-034",
+  "brand": "Coca-Cola",
+  "product_name": "Coca-Cola",
+  "variant": "Original",
+  "category": "Beverages (juice/soft drink)",
+  "collected_by": "Khushi Kumari"
+ },
+ {
+  "product_id": "PP-035",
+  "brand": "Pepsi",
+  "product_name": "Pepsi",
+  "variant": "Original",
+  "category": "Beverages (juice/soft drink)",
+  "collected_by": "Sahil Dubey"
+ },
+ {
+  "product_id": "PP-036",
+  "brand": "Sprite",
+  "product_name": "Sprite",
+  "variant": "Lemon-Lime",
+  "category": "Beverages (juice/soft drink)",
+  "collected_by": "Vivekanand Kumar"
+ },
+ {
+  "product_id": "PP-037",
+  "brand": "Limca",
+  "product_name": "Limca",
+  "variant": "Lemon",
+  "category": "Beverages (juice/soft drink)",
+  "collected_by": "Apoorva Katyayan"
+ },
+ {
+  "product_id": "PP-038",
+  "brand": "Bisleri",
+  "product_name": "Packaged Drinking Water",
+  "variant": "Plain",
+  "category": "Beverages (juice/soft drink)",
+  "collected_by": "Raj"
+ },
+ {
+  "product_id": "PP-039",
+  "brand": "Amul",
+  "product_name": "Taaza Toned Milk",
+  "variant": "Toned",
+  "category": "Dairy (packaged)",
+  "collected_by": "Ashutosh Kumar"
+ },
+ {
+  "product_id": "PP-040",
+  "brand": "Amul",
+  "product_name": "Butter",
+  "variant": "Pasteurised Salted",
+  "category": "Dairy (packaged)",
+  "collected_by": "Khushi Kumari"
+ },
+ {
+  "product_id": "PP-041",
+  "brand": "Amul",
+  "product_name": "Cheese Slices",
+  "variant": "Processed",
+  "category": "Dairy (packaged)",
+  "collected_by": "Sahil Dubey"
+ },
+ {
+  "product_id": "PP-042",
+  "brand": "Amul",
+  "product_name": "Masti Dahi",
+  "variant": "Plain",
+  "category": "Dairy (packaged)",
+  "collected_by": "Vivekanand Kumar"
+ },
+ {
+  "product_id": "PP-043",
+  "brand": "Mother Dairy",
+  "product_name": "Toned Milk",
+  "variant": "Toned",
+  "category": "Dairy (packaged)",
+  "collected_by": "Apoorva Katyayan"
+ },
+ {
+  "product_id": "PP-044",
+  "brand": "Amul",
+  "product_name": "Paneer",
+  "variant": "Fresh",
+  "category": "Dairy (packaged)",
+  "collected_by": "Raj"
+ },
+ {
+  "product_id": "PP-045",
+  "brand": "Nestle",
+  "product_name": "a+ Dahi",
+  "variant": "Plain",
+  "category": "Dairy (packaged)",
+  "collected_by": "Ashutosh Kumar"
+ },
+ {
+  "product_id": "PP-046",
+  "brand": "Amul",
+  "product_name": "Lassi",
+  "variant": "Sweet",
+  "category": "Dairy (packaged)",
+  "collected_by": "Khushi Kumari"
+ },
+ {
+  "product_id": "PP-047",
+  "brand": "Kellogg's",
+  "product_name": "Corn Flakes",
+  "variant": "Original",
+  "category": "Breakfast Cereals",
+  "collected_by": "Sahil Dubey"
+ },
+ {
+  "product_id": "PP-048",
+  "brand": "Kellogg's",
+  "product_name": "Chocos",
+  "variant": "Chocolate",
+  "category": "Breakfast Cereals",
+  "collected_by": "Vivekanand Kumar"
+ },
+ {
+  "product_id": "PP-049",
+  "brand": "Saffola",
+  "product_name": "Oats",
+  "variant": "Classic",
+  "category": "Breakfast Cereals",
+  "collected_by": "Apoorva Katyayan"
+ },
+ {
+  "product_id": "PP-050",
+  "brand": "Quaker",
+  "product_name": "Oats",
+  "variant": "Rolled",
+  "category": "Breakfast Cereals",
+  "collected_by": "Raj"
+ },
+ {
+  "product_id": "PP-051",
+  "brand": "Kellogg's",
+  "product_name": "Muesli",
+  "variant": "Fruit, Nut & Seeds",
+  "category": "Breakfast Cereals",
+  "collected_by": "Ashutosh Kumar"
+ },
+ {
+  "product_id": "PP-052",
+  "brand": "Bagrry's",
+  "product_name": "Oats",
+  "variant": "Rolled",
+  "category": "Breakfast Cereals",
+  "collected_by": "Khushi Kumari"
+ },
+ {
+  "product_id": "PP-053",
+  "brand": "Fortune",
+  "product_name": "Sunlite Refined Oil",
+  "variant": "Sunflower",
+  "category": "Edible Oils & Ghee",
+  "collected_by": "Sahil Dubey"
+ },
+ {
+  "product_id": "PP-054",
+  "brand": "Saffola",
+  "product_name": "Gold Refined Oil",
+  "variant": "Blended",
+  "category": "Edible Oils & Ghee",
+  "collected_by": "Vivekanand Kumar"
+ },
+ {
+  "product_id": "PP-055",
+  "brand": "Dhara",
+  "product_name": "Kachi Ghani Mustard Oil",
+  "variant": "Mustard",
+  "category": "Edible Oils & Ghee",
+  "collected_by": "Apoorva Katyayan"
+ },
+ {
+  "product_id": "PP-056",
+  "brand": "Patanjali",
+  "product_name": "Mustard Oil",
+  "variant": "Kachi Ghani",
+  "category": "Edible Oils & Ghee",
+  "collected_by": "Raj"
+ },
+ {
+  "product_id": "PP-057",
+  "brand": "Amul",
+  "product_name": "Pure Ghee",
+  "variant": "Cow",
+  "category": "Edible Oils & Ghee",
+  "collected_by": "Ashutosh Kumar"
+ },
+ {
+  "product_id": "PP-058",
+  "brand": "Patanjali",
+  "product_name": "Cow's Ghee",
+  "variant": "Cow",
+  "category": "Edible Oils & Ghee",
+  "collected_by": "Khushi Kumari"
+ },
+ {
+  "product_id": "PP-059",
+  "brand": "Gowardhan",
+  "product_name": "Pure Cow Ghee",
+  "variant": "Cow",
+  "category": "Edible Oils & Ghee",
+  "collected_by": "Sahil Dubey"
+ },
+ {
+  "product_id": "PP-060",
+  "brand": "Figaro",
+  "product_name": "Olive Oil",
+  "variant": "Extra Virgin",
+  "category": "Edible Oils & Ghee",
+  "collected_by": "Vivekanand Kumar"
+ },
+ {
+  "product_id": "PP-061",
+  "brand": "MDH",
+  "product_name": "Chana Masala",
+  "variant": "Original",
+  "category": "Spices & Masalas",
+  "collected_by": "Apoorva Katyayan"
+ },
+ {
+  "product_id": "PP-062",
+  "brand": "Everest",
+  "product_name": "Garam Masala",
+  "variant": "Original",
+  "category": "Spices & Masalas",
+  "collected_by": "Raj"
+ },
+ {
+  "product_id": "PP-063",
+  "brand": "Catch",
+  "product_name": "Turmeric Powder",
+  "variant": "Haldi",
+  "category": "Spices & Masalas",
+  "collected_by": "Ashutosh Kumar"
+ },
+ {
+  "product_id": "PP-064",
+  "brand": "Tata Sampann",
+  "product_name": "Red Chilli Powder",
+  "variant": "Original",
+  "category": "Spices & Masalas",
+  "collected_by": "Khushi Kumari"
+ },
+ {
+  "product_id": "PP-065",
+  "brand": "Badshah",
+  "product_name": "Kitchen King Masala",
+  "variant": "Original",
+  "category": "Spices & Masalas",
+  "collected_by": "Sahil Dubey"
+ },
+ {
+  "product_id": "PP-066",
+  "brand": "MDH",
+  "product_name": "Chunky Chat Masala",
+  "variant": "Original",
+  "category": "Spices & Masalas",
+  "collected_by": "Vivekanand Kumar"
+ },
+ {
+  "product_id": "PP-067",
+  "brand": "Everest",
+  "product_name": "Tikhalal Chilli Powder",
+  "variant": "Original",
+  "category": "Spices & Masalas",
+  "collected_by": "Apoorva Katyayan"
+ },
+ {
+  "product_id": "PP-068",
+  "brand": "Everest",
+  "product_name": "Kitchen King Masala",
+  "variant": "Original",
+  "category": "Spices & Masalas",
+  "collected_by": "Raj"
+ },
+ {
+  "product_id": "PP-069",
+  "brand": "Cadbury",
+  "product_name": "Dairy Milk",
+  "variant": "Milk Chocolate",
+  "category": "Chocolates & Sweets",
+  "collected_by": "Ashutosh Kumar"
+ },
+ {
+  "product_id": "PP-070",
+  "brand": "Cadbury",
+  "product_name": "5 Star",
+  "variant": "Caramel",
+  "category": "Chocolates & Sweets",
+  "collected_by": "Khushi Kumari"
+ },
+ {
+  "product_id": "PP-071",
+  "brand": "Nestle",
+  "product_name": "KitKat",
+  "variant": "Wafer",
+  "category": "Chocolates & Sweets",
+  "collected_by": "Sahil Dubey"
+ },
+ {
+  "product_id": "PP-072",
+  "brand": "Nestle",
+  "product_name": "Munch",
+  "variant": "Wafer",
+  "category": "Chocolates & Sweets",
+  "collected_by": "Vivekanand Kumar"
+ },
+ {
+  "product_id": "PP-073",
+  "brand": "Mars",
+  "product_name": "Snickers",
+  "variant": "Peanut",
+  "category": "Chocolates & Sweets",
+  "collected_by": "Apoorva Katyayan"
+ },
+ {
+  "product_id": "PP-074",
+  "brand": "Haldiram's",
+  "product_name": "Soan Papdi",
+  "variant": "Original",
+  "category": "Chocolates & Sweets",
+  "collected_by": "Raj"
+ },
+ {
+  "product_id": "PP-075",
+  "brand": "Parle",
+  "product_name": "Kismi",
+  "variant": "Toffee Bar",
+  "category": "Chocolates & Sweets",
+  "collected_by": "Ashutosh Kumar"
+ },
+ {
+  "product_id": "PP-076",
+  "brand": "Cadbury",
+  "product_name": "Gems",
+  "variant": "Chocolate Buttons",
+  "category": "Chocolates & Sweets",
+  "collected_by": "Khushi Kumari"
+ },
+ {
+  "product_id": "PP-077",
+  "brand": "MTR",
+  "product_name": "Rava Idli Mix",
+  "variant": "Instant",
+  "category": "Ready-to-Eat & Mixes",
+  "collected_by": "Sahil Dubey"
+ },
+ {
+  "product_id": "PP-078",
+  "brand": "MTR",
+  "product_name": "Palak Paneer",
+  "variant": "Ready to Eat",
+  "category": "Ready-to-Eat & Mixes",
+  "collected_by": "Vivekanand Kumar"
+ },
+ {
+  "product_id": "PP-079",
+  "brand": "Gits",
+  "product_name": "Gulab Jamun Mix",
+  "variant": "Instant",
+  "category": "Ready-to-Eat & Mixes",
+  "collected_by": "Apoorva Katyayan"
+ },
+ {
+  "product_id": "PP-080",
+  "brand": "Haldiram's",
+  "product_name": "Rajma Masala",
+  "variant": "Ready to Eat",
+  "category": "Ready-to-Eat & Mixes",
+  "collected_by": "Raj"
+ },
+ {
+  "product_id": "PP-081",
+  "brand": "ITC Kitchens of India",
+  "product_name": "Dal Makhani",
+  "variant": "Ready to Eat",
+  "category": "Ready-to-Eat & Mixes",
+  "collected_by": "Ashutosh Kumar"
+ },
+ {
+  "product_id": "PP-082",
+  "brand": "Knorr",
+  "product_name": "Classic Tomato Soup",
+  "variant": "Instant",
+  "category": "Ready-to-Eat & Mixes",
+  "collected_by": "Khushi Kumari"
+ },
+ {
+  "product_id": "PP-083",
+  "brand": "MTR",
+  "product_name": "Upma Mix",
+  "variant": "Instant",
+  "category": "Ready-to-Eat & Mixes",
+  "collected_by": "Sahil Dubey"
+ },
+ {
+  "product_id": "PP-084",
+  "brand": "Gits",
+  "product_name": "Dhokla Mix",
+  "variant": "Instant",
+  "category": "Ready-to-Eat & Mixes",
+  "collected_by": "Vivekanand Kumar"
+ },
+ {
+  "product_id": "PP-085",
+  "brand": "Aashirvaad",
+  "product_name": "Whole Wheat Atta",
+  "variant": "Shudh Chakki",
+  "category": "Staples (atta/rice/pulses)",
+  "collected_by": "Apoorva Katyayan"
+ },
+ {
+  "product_id": "PP-086",
+  "brand": "Pillsbury",
+  "product_name": "Chakki Fresh Atta",
+  "variant": "Whole Wheat",
+  "category": "Staples (atta/rice/pulses)",
+  "collected_by": "Raj"
+ },
+ {
+  "product_id": "PP-087",
+  "brand": "India Gate",
+  "product_name": "Basmati Rice",
+  "variant": "Classic",
+  "category": "Staples (atta/rice/pulses)",
+  "collected_by": "Ashutosh Kumar"
+ },
+ {
+  "product_id": "PP-088",
+  "brand": "Daawat",
+  "product_name": "Rozana Basmati Rice",
+  "variant": "Original",
+  "category": "Staples (atta/rice/pulses)",
+  "collected_by": "Khushi Kumari"
+ },
+ {
+  "product_id": "PP-089",
+  "brand": "Tata Sampann",
+  "product_name": "Toor Dal",
+  "variant": "Unpolished",
+  "category": "Staples (atta/rice/pulses)",
+  "collected_by": "Sahil Dubey"
+ },
+ {
+  "product_id": "PP-090",
+  "brand": "Tata",
+  "product_name": "Salt",
+  "variant": "Iodised",
+  "category": "Staples (atta/rice/pulses)",
+  "collected_by": "Vivekanand Kumar"
+ },
+ {
+  "product_id": "PP-091",
+  "brand": "Rajdhani",
+  "product_name": "Besan",
+  "variant": "Gram Flour",
+  "category": "Staples (atta/rice/pulses)",
+  "collected_by": "Apoorva Katyayan"
+ },
+ {
+  "product_id": "PP-092",
+  "brand": "Fortune",
+  "product_name": "Chakki Fresh Atta",
+  "variant": "Whole Wheat",
+  "category": "Staples (atta/rice/pulses)",
+  "collected_by": "Raj"
+ },
+ {
+  "product_id": "PP-093",
+  "brand": "Kissan",
+  "product_name": "Tomato Ketchup",
+  "variant": "Fresh Tomato",
+  "category": "Sauces & Spreads",
+  "collected_by": "Ashutosh Kumar"
+ },
+ {
+  "product_id": "PP-094",
+  "brand": "Maggi",
+  "product_name": "Hot & Sweet Sauce",
+  "variant": "Tomato Chilli",
+  "category": "Sauces & Spreads",
+  "collected_by": "Khushi Kumari"
+ },
+ {
+  "product_id": "PP-095",
+  "brand": "Veeba",
+  "product_name": "Mayonnaise",
+  "variant": "Eggless",
+  "category": "Sauces & Spreads",
+  "collected_by": "Sahil Dubey"
+ },
+ {
+  "product_id": "PP-096",
+  "brand": "Kissan",
+  "product_name": "Mixed Fruit Jam",
+  "variant": "Mixed Fruit",
+  "category": "Sauces & Spreads",
+  "collected_by": "Vivekanand Kumar"
+ },
+ {
+  "product_id": "PP-097",
+  "brand": "Nutella",
+  "product_name": "Hazelnut Spread",
+  "variant": "Cocoa",
+  "category": "Sauces & Spreads",
+  "collected_by": "Apoorva Katyayan"
+ },
+ {
+  "product_id": "PP-098",
+  "brand": "Sundrop",
+  "product_name": "Peanut Butter",
+  "variant": "Creamy",
+  "category": "Sauces & Spreads",
+  "collected_by": "Raj"
+ },
+ {
+  "product_id": "PP-099",
+  "brand": "Ching's Secret",
+  "product_name": "Schezwan Chutney",
+  "variant": "Original",
+  "category": "Sauces & Spreads",
+  "collected_by": "Ashutosh Kumar"
+ },
+ {
+  "product_id": "PP-100",
+  "brand": "Dr. Oetker FunFoods",
+  "product_name": "Veg Mayonnaise",
+  "variant": "Original",
+  "category": "Sauces & Spreads",
+  "collected_by": "Khushi Kumari"
+ }
+]

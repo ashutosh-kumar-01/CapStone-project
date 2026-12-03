@@ -1,5 +1,7 @@
 # PackPramaan AI - Codebase Audit
 
+> Historical baseline: this audit predates the current Express/MongoDB and FastAPI integrations and does not cover the separate `packpramaann/packpramaan/` prototype. Its architecture and implementation findings below are not current; use `PROJECT_STATUS.md` and the relevant application README for current state.
+
 Audit date: 2026-12-01
 
 ## Repository scope

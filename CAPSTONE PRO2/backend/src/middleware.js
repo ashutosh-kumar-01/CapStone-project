@@ -50,6 +50,7 @@ export function notFound(req, res) {
 
 export function errorHandler(error, _req, res, _next) {
   console.error(JSON.stringify({ message: error.message, name: error.name }))
-  const status = error.status || (error.name === 'ValidationError' ? 400 : 500)
+  const status = error.status
+    || (error.name === 'ValidationError' || error.name === 'CastError' ? 400 : error.code === 11000 ? 409 : 500)
   res.status(status).json({ error: status === 500 ? 'Internal server error' : error.message })
 }

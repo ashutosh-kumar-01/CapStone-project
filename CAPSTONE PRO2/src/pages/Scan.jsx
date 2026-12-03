@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { Barcode, Camera, ImagePlus, Trash2 } from 'lucide-react'
+import { Barcode, Camera, ImagePlus, Trash2, Video, VideoOff } from 'lucide-react'
 import PageHeader from '../components/PageHeader'
 import { apiRequest } from '../lib/api'
 
@@ -20,6 +20,10 @@ export default function Scan() {
   const [barcode, setBarcode] = useState('')
   const [lookup, setLookup] = useState(null)
   const [lookingUp, setLookingUp] = useState(false)
+  const [cameraScanning, setCameraScanning] = useState(false)
+  const [cameraError, setCameraError] = useState('')
+  const videoRef = useRef(null)
+  const scannerControlsRef = useRef(null)
 
   useEffect(() => {
     filesRef.current = files
@@ -27,6 +31,7 @@ export default function Scan() {
 
   useEffect(() => () => {
     Object.values(filesRef.current).forEach((file) => URL.revokeObjectURL(file.url))
+    scannerControlsRef.current?.stop()
   }, [])
 
   function onFile(slot, file) {
@@ -78,9 +83,7 @@ export default function Scan() {
     }
   }
 
-  async function lookupBarcode(event) {
-    event.preventDefault()
-    const code = barcode.trim()
+  async function searchBarcode(code) {
     if (!/^\d{8,14}$/.test(code)) {
       setError('Enter an 8–14 digit UPC/EAN product barcode.')
       return
@@ -96,6 +99,47 @@ export default function Scan() {
     } finally {
       setLookingUp(false)
     }
+  }
+
+  async function lookupBarcode(event) {
+    event.preventDefault()
+    await searchBarcode(barcode.trim())
+  }
+
+  async function startCameraScanner() {
+    setCameraError('')
+    setError('')
+    setCameraScanning(true)
+    try {
+      await new Promise((resolve) => requestAnimationFrame(resolve))
+      if (!videoRef.current) throw new Error('Camera preview could not be initialized.')
+      const { BrowserMultiFormatReader } = await import('@zxing/browser')
+      const reader = new BrowserMultiFormatReader()
+      const controls = await reader.decodeFromVideoDevice(
+        undefined,
+        videoRef.current,
+        (result, _decodeError, controls) => {
+          if (!result) return
+          controls.stop()
+          scannerControlsRef.current = null
+          setCameraScanning(false)
+          const value = result.getText().trim()
+          setBarcode(value)
+          searchBarcode(value)
+        },
+      )
+      if (!videoRef.current) controls.stop()
+      else scannerControlsRef.current = controls
+    } catch (scanError) {
+      setCameraScanning(false)
+      setCameraError(scanError.message || 'Camera access is unavailable.')
+    }
+  }
+
+  function stopCameraScanner() {
+    scannerControlsRef.current?.stop()
+    scannerControlsRef.current = null
+    setCameraScanning(false)
   }
 
   const filled = Object.keys(files).length
@@ -141,6 +185,36 @@ export default function Scan() {
                 {lookingUp ? 'Searching…' : 'Look up'}
               </button>
             </form>
+            <div className="mt-3 flex flex-wrap gap-2">
+              {!cameraScanning ? (
+                <button
+                  type="button"
+                  onClick={startCameraScanner}
+                  className="inline-flex items-center gap-2 rounded-full border border-line px-4 py-2 text-sm font-semibold"
+                >
+                  <Video size={15} /> Scan with camera
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  onClick={stopCameraScanner}
+                  className="inline-flex items-center gap-2 rounded-full border border-line px-4 py-2 text-sm font-semibold"
+                >
+                  <VideoOff size={15} /> Stop camera
+                </button>
+              )}
+            </div>
+            {cameraScanning && (
+              <video
+                ref={videoRef}
+                muted
+                autoPlay
+                playsInline
+                aria-label="Live barcode camera preview"
+                className="mt-3 max-h-72 w-full rounded-xl bg-ink object-contain"
+              />
+            )}
+            {cameraError && <p role="alert" className="mt-3 text-sm text-fail">{cameraError}</p>}
             {lookup && (
               <div className="mt-4 rounded-xl border border-line bg-paper p-4 text-sm">
                 {lookup.found ? (

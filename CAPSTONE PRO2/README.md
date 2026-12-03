@@ -35,6 +35,8 @@ npm run seed:demo
 
 Required credentials: `MONGODB_URI`, `JWT_SECRET`, `GEMINI_API_KEY`, and `GEMINI_MODEL`. The backend refuses to start without a MongoDB URI.
 
+For catalog image uploads, configure `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, and `CLOUDINARY_API_SECRET` in the backend environment only. `OPEN_FOOD_FACTS_USER_AGENT` may be set to an identifiable application name and contact address. The safe placeholders are in `backend/.env.example`; never use `VITE_` variables for server credentials.
+
 `npm run seed:demo` inserts 20 clearly synthetic products, sample scans, passports, and a classroom demo account into the configured database. It is disabled when `NODE_ENV=production` and replaces the previous `classroom-v1` demo set when rerun. Use the demo login shown in `backend/scripts/seedDemo.js` or click **Fill demo login** on the login screen. Demo seed data is for display only: it is not OCR output or a compliance decision.
 
 ## OCR service
@@ -48,6 +50,14 @@ python -m venv .venv
 ```
 
 The scanner accepts up to four JPEG/PNG/WebP package photos, calls this OCR service, checks images for UPC/EAN/QR codes, sends OCR text and compressed image context to Gemini, and saves an extraction record in MongoDB. Recognized product barcodes are optionally looked up in the public Open Food Facts community catalog.
+
+The scanner also supports browser-camera barcode reads through `@zxing/browser`. Authenticated catalog APIs are under `/api/products`; admin-only import, corrections, Cloudinary image uploads, verification review, dataset statistics, and Open Food Facts synchronization require an account whose database role is `admin`. Imports accept JSON records or normalized CSV columns (`productName`, `barcode`, `source`, `sourceUrl`, plus optional schema fields). Each imported record must have a product name, an 8–14 digit barcode, a source name, and a product-specific HTTP(S) source URL. CSV ingredient/additive/allergen lists use `|` between items; nested nutrition and image columns may be supplied as JSON. Imports are always saved as pending verification, unknown values remain null, and duplicate barcodes/SKUs are skipped.
+
+Public registration cannot create admin accounts. Assign the `admin` role only through a trusted, authenticated database administration process; the API checks the stored user role for every admin operation.
+
+Use `backend/test/products.http` with the VS Code REST Client extension for authenticated API requests. Replace its token, product, and import placeholders with actual records from authorized sources. Open Food Facts data remains community-supplied and is not an independent verification source.
+
+The separate FastAPI prototype and its collection guide are under `packpramaann/packpramaan/`. Its 100-row CSV contains suggested products only; those rows were imported into that prototype's JSON store and are marked pending physical-pack confirmation. No confirmed product dataset or image collection from Mendeley or PackSense has been imported into the main Express/MongoDB catalog. FSSAI licence verification and a verified FSSAI/Legal Metrology ruleset are not configured; compliance checks must not be interpreted as government certification.
 
 Run all three services (frontend, backend, OCR) for image scanning. The OCR dependencies have not yet been installed and exercised in this environment. Uploaded originals are stored in the backend's local `uploads/` folder; use private durable object storage before production deployment. Image uploads are sent to the configured backend, OCR service, and Gemini. Extracted data is not a compliance determination.
 

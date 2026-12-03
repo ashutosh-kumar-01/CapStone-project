@@ -1,0 +1,69 @@
+{
+ "$schema": "http://json-schema.org/draft-07/schema#",
+ "title": "PackPramaan product import",
+ "type": "array",
+ "items": {
+  "type": "object",
+  "required": [
+   "brand",
+   "product_name"
+  ],
+  "properties": {
+   "product_id": {
+    "type": "string",
+    "description": "e.g. PP-001 (matches the collection guide)"
+   },
+   "barcode_ean": {
+    "type": "string",
+    "pattern": "^[0-9]{8,14}$"
+   },
+   "brand": {
+    "type": "string"
+   },
+   "product_name": {
+    "type": "string"
+   },
+   "variant": {
+    "type": "string"
+   },
+   "pack_size": {
+    "type": "string"
+   },
+   "category": {
+    "type": "string"
+   },
+   "mrp_inr": {
+    "type": "number"
+   },
+   "manufacturer": {
+    "type": "string"
+   },
+   "fssai_license": {
+    "type": "string",
+    "pattern": "^[0-9]{14}$"
+   },
+   "front_image": {
+    "type": "string"
+   },
+   "back_image": {
+    "type": "string"
+   },
+   "nutrition_image": {
+    "type": "string"
+   },
+   "side_image": {
+    "type": "string"
+   },
+   "collected_by": {
+    "type": "string"
+   },
+   "collected_on": {
+    "type": "string",
+    "format": "date"
+   },
+   "source_store": {
+    "type": "string"
+   }
+  }
+ }
+}
